@@ -14,9 +14,9 @@
     --text: #e8eaf0;
     --muted: #8892b0;
     --dim: #6b7baa;
-    --acn: #A100FF;
-    --acn-soft: #A100FF22;
-    --acn-border: #A100FF55;
+    --acn: #1a56db;
+    --acn-soft: #1a56db22;
+    --acn-border: #1a56db55;
     --bcnys: #1a3a6c;
     --bcnys-2: #2d5597;
     --good: #10b981;
@@ -37,7 +37,7 @@
   .accenture-mark { display: flex; align-items: baseline; gap: 10px; }
   .accenture-presented { font-size: 10px; color: var(--dim); letter-spacing: 1.2px; text-transform: uppercase; font-weight: 600; }
   .accenture-word { font-weight: 800; font-size: 18px; letter-spacing: -0.5px; color: #f1f5f9; position: relative; font-family: 'Helvetica Neue', Arial, sans-serif; }
-  .accenture-word::before { content: '›'; color: var(--acn); font-size: 14px; font-weight: 900; position: absolute; top: -9px; left: 48%; transform: rotate(20deg); }
+  .accenture-word::before { content: '›'; color: #A100FF; font-size: 14px; font-weight: 900; position: absolute; top: -9px; left: 48%; transform: rotate(20deg); }
   @media (max-width: 520px) {
     .cobrand { padding: 14px 16px; }
     .bcnys-name { font-size: 11px; }
@@ -164,7 +164,7 @@
   .setup-steps ol { padding-left: 18px; margin-top: 6px; }
 
   /* Synthesis card */
-  .synthesis-card { background: linear-gradient(135deg, rgba(161,0,255,0.08), rgba(26,58,108,0.05)); border: 1px solid var(--acn-border); border-radius: 14px; padding: 22px 24px; margin-bottom: 20px; }
+  .synthesis-card { background: linear-gradient(135deg, rgba(26, 86, 219,0.08), rgba(26,58,108,0.05)); border: 1px solid var(--acn-border); border-radius: 14px; padding: 22px 24px; margin-bottom: 20px; }
   .synthesis-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
   .synthesis-label { color: var(--acn); font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; }
   .synthesis-headline { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 14px; line-height: 1.5; }
@@ -181,7 +181,7 @@
   .standout-item { background: var(--surface-2); border-left: 3px solid var(--acn); padding: 10px 14px; border-radius: 0 6px 6px 0; font-size: 13px; font-style: italic; color: #d0dcff; margin-bottom: 8px; line-height: 1.55; }
   .standout-q { display: block; color: var(--dim); font-style: normal; font-size: 11px; margin-top: 6px; letter-spacing: 0.3px; }
   .synthesis-empty { color: var(--dim); font-size: 13px; font-style: italic; padding: 6px 0; }
-  .synthesis-toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--acn); color: #fff; padding: 12px 20px; border-radius: 10px; font-size: 13px; font-weight: 600; box-shadow: 0 10px 30px rgba(161,0,255,0.35); z-index: 200; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+  .synthesis-toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--acn); color: #fff; padding: 12px 20px; border-radius: 10px; font-size: 13px; font-weight: 600; box-shadow: 0 10px 30px rgba(26, 86, 219,0.35); z-index: 200; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
   .synthesis-toast.show { opacity: 1; }
   .synthesis-placeholder { text-align: center; padding: 32px 24px; }
   .synthesis-placeholder-icon { font-size: 40px; margin-bottom: 10px; }
@@ -219,7 +219,7 @@
     <div class="btn-group">
       <button class="btn btn-primary" onclick="goToRespond()">Begin Session →</button>
       <button class="btn btn-outline" onclick="goToResults()">📊 Presenter View</button>
-      <button class="btn btn-outline" onclick="toggleQR()">📱 Scan on Phone</button>
+      <button class="btn btn-outline" onclick="toggleQR()">📱 QR Code</button>
     </div>
 
     <div class="qr-box" id="qr-welcome-wrap" style="display:none">
@@ -227,10 +227,6 @@
       <div id="qr-welcome"></div>
     </div>
 
-    <div class="btn-group">
-      <button class="btn btn-outline btn-sm" onclick="openModal('modal-setup')">⚙️ Setup Google Sheets</button>
-      <button class="btn btn-outline btn-sm" onclick="openModal('modal-notes')">📓 Facilitator Notes</button>
-    </div>
   </div>
 </div>
 
@@ -286,6 +282,7 @@
     <div class="footer-btns">
       <button class="btn btn-outline btn-sm" onclick="showScreen('screen-welcome')">← Back to Welcome</button>
       <button class="btn btn-outline btn-sm" onclick="openModal('modal-notes')">📓 Facilitator Notes</button>
+      <button class="btn btn-outline btn-sm" onclick="openModal('modal-setup')">⚙️ Setup Google Sheets</button>
     </div>
   </div>
 </div>
@@ -398,7 +395,7 @@ const QUESTIONS = [
     prompt: "How aligned is your workforce-education strategy with federal funding streams (DOL, WIOA, CHIPS workforce grants)?",
     options: ['Not aligned', 'Exploring', 'Formally aligned', 'Actively drawing down'] },
   { id: 'q5', type: 'text', icon: '🎯', label: 'Governance Gap',
-    prompt: "What governance or capability gap should your organization close before federal rules finalize?" }
+    prompt: "What governance or capability gap should your organization focus on as federal rules solidify?" }
 ];
 
 // STATE
@@ -763,9 +760,9 @@ function renderSynthesisPlaceholder() {
   container.innerHTML = `
     <div class="synthesis-card synthesis-placeholder">
       <div class="synthesis-placeholder-icon">🧠</div>
-      <div class="synthesis-placeholder-title">Room Synthesis</div>
+      <div class="synthesis-placeholder-title">Overall Room Results</div>
       <div class="synthesis-placeholder-sub">${sub}</div>
-      <button class="btn btn-primary" onclick="triggerSynthesis()"${n === 0 ? ' disabled' : ''}>🧠 Synthesize the Room</button>
+      <button class="btn btn-primary" onclick="triggerSynthesis()"${n === 0 ? ' disabled' : ''}>🧠 Show Overall Room Results</button>
     </div>`;
 }
 
@@ -777,7 +774,7 @@ function renderSynthesis() {
     container.innerHTML = `
       <div class="synthesis-card">
         <div class="synthesis-head">
-          <span class="synthesis-label">🧠 Room Synthesis</span>
+          <span class="synthesis-label">🧠 Overall Room Results</span>
         </div>
         <div class="synthesis-empty">Insights will appear once responses start arriving.</div>
       </div>`;
@@ -833,7 +830,7 @@ function renderSynthesis() {
   container.innerHTML = `
     <div class="synthesis-card">
       <div class="synthesis-head">
-        <span class="synthesis-label">🧠 Room Synthesis</span>
+        <span class="synthesis-label">🧠 Overall Room Results</span>
         <button class="btn btn-outline btn-sm" onclick="copyForAISynthesis()">📋 Copy for AI Synthesis</button>
       </div>
       <div class="synthesis-headline">${headline}</div>
@@ -977,7 +974,7 @@ function exportParticipantPDF() {
 
   doc.setFillColor(26, 58, 108);
   doc.rect(0, 0, W, 28, 'F');
-  doc.setFillColor(161, 0, 255);
+  doc.setFillColor(26, 86, 219);
   doc.rect(0, 28, W, 6, 'F');
 
   // BCNYS logo — white-bordered square on the navy band, top-left
@@ -1005,7 +1002,7 @@ function exportParticipantPDF() {
     if (y > H - 100) { doc.addPage(); y = margin; }
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(11);
-    doc.setTextColor(161, 0, 255);
+    doc.setTextColor(26, 86, 219);
     doc.text(`Q${idx + 1} · ${q.label}`, margin, y);
     y += 14;
 
@@ -1060,7 +1057,7 @@ function exportPresenterPDF() {
 
   doc.setFillColor(26, 58, 108);
   doc.rect(0, 0, W, 28, 'F');
-  doc.setFillColor(161, 0, 255);
+  doc.setFillColor(26, 86, 219);
   doc.rect(0, 28, W, 6, 'F');
 
   // BCNYS logo — white-bordered square on the navy band, top-left
@@ -1087,7 +1084,7 @@ function exportPresenterPDF() {
     if (y > 700) { doc.addPage(); y = margin; }
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(11);
-    doc.setTextColor(161, 0, 255);
+    doc.setTextColor(26, 86, 219);
     doc.text(`Q${idx + 1} · ${q.label}`, margin, y);
     y += 14;
     doc.setFont('helvetica', 'normal');
